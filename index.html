@@ -114,7 +114,8 @@
       /* Scale pixel offsets down for tablet / mobile viewports */
       function vpScale() {
         const w = window.innerWidth;
-        if (w < 640)  return 0.33;
+        if (w < 480)  return 0.40;
+        if (w < 640)  return 0.47;
         if (w < 1024) return 0.62;
         return 1;
       }
