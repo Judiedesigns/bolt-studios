@@ -205,15 +205,14 @@ body {
 
 /* ── FAN CAROUSEL ── */
 /*
-  7 portrait cards on a CSS perspective plane.
-  All cards share the same left:50% anchor; translateX positions them
-  horizontally and rotateY tilts them into the cylinder. The tight
-  perspective (700px) on the track creates the curved-edge warping look
-  seen on the side cards. Wrap-around card hidden via .no-transition.
+  All 7 cards visible — narrows toward the edges with rotateY + Y-arc drop.
+  Tight perspective creates the cylindrical warp on side cards.
+  Slot-0 and slot-6 are barely-visible slivers at the viewport edges;
+  their low opacity makes the wrap-snap invisible.
 */
 .fan-wrap {
   width: 100%;
-  height: max(52vw, 420px);
+  height: max(32vw, 360px);
   flex-shrink: 0;
   position: relative;
   margin-top: 28px;
@@ -225,9 +224,9 @@ body {
   top: 0;
   left: 0;
   right: 0;
-  bottom: 68px;
+  bottom: 82px;
   overflow: visible;
-  perspective: 700px;
+  perspective: 550px;
   perspective-origin: 50% 50%;
 }
 
@@ -235,17 +234,17 @@ body {
   position: absolute;
   top: 50%;
   left: 50%;
-  width: 26vw;
-  min-width: 220px;
-  height: 80%;
-  margin-left: -13vw;
+  width: 17vw;
+  min-width: 130px;
+  aspect-ratio: 867 / 942;
+  margin-left: -8.5vw;
   overflow: hidden;
   border-radius: 14px;
   cursor: pointer;
   transition:
-    transform 0.52s cubic-bezier(0.4, 0, 0.2, 1),
-    opacity   0.4s ease,
-    box-shadow 0.4s ease;
+    transform 0.6s cubic-bezier(0.4, 0, 0.2, 1),
+    opacity   0.45s ease,
+    box-shadow 0.45s ease;
 }
 
 .fan-card.no-transition {
@@ -254,7 +253,7 @@ body {
 }
 
 .fan-card:hover {
-  filter: brightness(1.08);
+  filter: brightness(1.07);
 }
 
 .fan-card picture,
@@ -266,57 +265,61 @@ body {
 }
 
 /* ── SLOT DEFINITIONS ── */
-/*
-  All transforms: translateX(position) translateY(-50%) rotateY(angle)
-  rotateY is applied first (in local space), then translateX moves the
-  rotated card to its position in parent (perspective) space.
-*/
+/* All 7 visible. Arc: outer cards translateY down. Outer two are dim slivers. */
 
 .slot-0 {
-  transform: translateX(-72vw) translateY(-50%) rotateY(76deg);
+  transform: translateX(-44vw) translateY(calc(-50% + 7vw)) rotateY(78deg);
   z-index: 1;
-  opacity: 0;
+  opacity: 0.4;
+  border-radius: 12px;
 }
 .slot-1 {
-  transform: translateX(-49vw) translateY(-50%) rotateY(60deg);
+  transform: translateX(-30vw) translateY(calc(-50% + 4vw)) rotateY(62deg);
   z-index: 2;
-  opacity: 0.55;
-  box-shadow: 0 8px 40px rgba(0,0,0,0.5);
+  opacity: 0.85;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 13px;
 }
 .slot-2 {
-  transform: translateX(-26vw) translateY(-50%) rotateY(40deg);
+  transform: translateX(-17vw) translateY(calc(-50% + 1.8vw)) rotateY(40deg);
   z-index: 3;
-  opacity: 0.85;
-  box-shadow: 0 12px 50px rgba(0,0,0,0.55);
+  opacity: 1;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  border-radius: 14px;
 }
 .slot-3 {
   transform: translateX(0) translateY(-50%) rotateY(0deg);
   z-index: 10;
   opacity: 1;
-  box-shadow: 0 24px 70px rgba(0,0,0,0.65);
+  border: 1px solid rgba(255, 255, 255, 0.65);
+  border-radius: 14px;
+  box-shadow: 0 28px 80px rgba(0, 0, 0, 0.7);
 }
 .slot-4 {
-  transform: translateX(26vw) translateY(-50%) rotateY(-40deg);
+  transform: translateX(17vw) translateY(calc(-50% + 1.8vw)) rotateY(-40deg);
   z-index: 3;
-  opacity: 0.85;
-  box-shadow: 0 12px 50px rgba(0,0,0,0.55);
+  opacity: 1;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  border-radius: 14px;
 }
 .slot-5 {
-  transform: translateX(49vw) translateY(-50%) rotateY(-60deg);
+  transform: translateX(30vw) translateY(calc(-50% + 4vw)) rotateY(-62deg);
   z-index: 2;
-  opacity: 0.55;
-  box-shadow: 0 8px 40px rgba(0,0,0,0.5);
+  opacity: 0.85;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 13px;
 }
 .slot-6 {
-  transform: translateX(72vw) translateY(-50%) rotateY(-76deg);
+  transform: translateX(44vw) translateY(calc(-50% + 7vw)) rotateY(-78deg);
   z-index: 1;
-  opacity: 0;
+  opacity: 0.4;
+  border-radius: 12px;
 }
 
 /* ── NAV ARROWS ── */
 .fan-nav {
   position: absolute;
-  bottom: 8px;
+  bottom: 34px;
   left: 50%;
   transform: translateX(-50%);
   display: flex;
@@ -341,6 +344,29 @@ body {
 .nav-btn:hover {
   background: rgba(255, 255, 255, 0.12);
   border-color: rgba(255, 255, 255, 0.5);
+}
+
+/* ── PROGRESS TRACK ── */
+.fan-progress {
+  position: absolute;
+  bottom: 10px;
+  left: 52px;
+  right: 52px;
+  display: flex;
+  align-items: center;
+  z-index: 20;
+  pointer-events: none;
+}
+.progress-dot {
+  width: 8px; height: 8px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(255, 255, 255, 0.35);
+  flex-shrink: 0;
+}
+.progress-line {
+  flex: 1;
+  height: 1px;
+  background: rgba(255, 255, 255, 0.18);
 }
 
 /* ── TABLET (≤ 1023px) ── */
@@ -369,7 +395,16 @@ body {
   .line-top     { top: 37px;    left: 41px; right: 41px; }
   .line-bottom  { bottom: 37px; left: 41px; right: 41px; }
 
-  .fan-wrap     { height: max(62vw, 240px); margin-top: 20px; }
+  .fan-wrap     { height: max(58vw, 300px); margin-top: 20px; }
+  .fan-card     { width: 44vw; min-width: 0; margin-left: -22vw; }
+  .slot-0       { transform: translateX(-76vw) translateY(calc(-50% + 10vw)) rotateY(78deg); }
+  .slot-1       { transform: translateX(-54vw) translateY(calc(-50% + 6vw))  rotateY(62deg); }
+  .slot-2       { transform: translateX(-32vw) translateY(calc(-50% + 2.5vw)) rotateY(40deg); }
+  .slot-3       { transform: translateX(0)     translateY(-50%)               rotateY(0deg); }
+  .slot-4       { transform: translateX(32vw)  translateY(calc(-50% + 2.5vw)) rotateY(-40deg); }
+  .slot-5       { transform: translateX(54vw)  translateY(calc(-50% + 6vw))  rotateY(-62deg); }
+  .slot-6       { transform: translateX(76vw)  translateY(calc(-50% + 10vw)) rotateY(-78deg); }
   .nav-btn      { width: 42px; height: 42px; }
   .nav-btn svg  { width: 14px; height: 14px; }
+  .fan-progress { left: 32px; right: 32px; }
 }
