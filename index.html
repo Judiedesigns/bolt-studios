@@ -106,51 +106,133 @@
 
   <script>
     (function () {
-      const cards = Array.from(document.querySelectorAll('.fan-card'));
-      let offset = 0;
+      const track  = document.getElementById('fanTrack');
+      const cards  = Array.from(document.querySelectorAll('.fan-card'));
+      const N      = cards.length; /* 7 */
+      let offset   = 0;
       let timer;
+      let resizeTimer;
 
-      function setSlots(hideIdx) {
+      /* Scale pixel offsets down for tablet / mobile viewports */
+      function vpScale() {
+        const w = window.innerWidth;
+        if (w < 640)  return 0.33;
+        if (w < 1024) return 0.62;
+        return 1;
+      }
+
+      /*
+        getCardTransform(offset)
+        offset: 0 = active center, ±1 = first neighbors, ±2 = second, ±3 = third
+        Returns { transform, opacity, filter, zIndex }
+      */
+      function getCardTransform(o) {
+        const abs  = Math.abs(o);
+        const sign = o > 0 ? 1 : o < 0 ? -1 : 0;
+        const s    = vpScale();
+
+        const tiers = [
+          /* tx      tz      ry   scale  opacity  blur */
+          {  tx:   0, tz:    0, ry:  0, sc: 1.00, op: 1.00, bl: 0 },
+          {  tx: 320, tz: -150, ry: 15, sc: 0.92, op: 0.85, bl: 0 },
+          {  tx: 620, tz: -350, ry: 25, sc: 0.82, op: 0.65, bl: 1 },
+          {  tx: 900, tz: -650, ry: 35, sc: 0.70, op: 0.40, bl: 2 },
+        ];
+
+        const t = tiers[Math.min(abs, tiers.length - 1)];
+
+        return {
+          transform: `translateX(calc(-50% + ${sign * t.tx * s}px)) translateY(-50%) translateZ(${t.tz * s}px) rotateY(${sign * t.ry}deg) scale(${t.sc})`,
+          opacity:   t.op,
+          filter:    t.bl > 0 ? `blur(${t.bl}px)` : 'none',
+          zIndex:    10 - abs,
+        };
+      }
+
+      /* Apply all card transforms; instant = true skips animation (resize / init) */
+      function applyAll(instant) {
+        if (instant) track.classList.add('no-anim');
+
         cards.forEach((card, i) => {
-          const newSlot = (i - offset + 7) % 7;
+          const raw      = (i - offset + N) % N;
+          const centered = raw <= Math.floor(N / 2) ? raw : raw - N;
+          const t        = getCardTransform(centered);
+
+          card.style.transform = t.transform;
+          card.style.opacity   = String(t.opacity);
+          card.style.filter    = t.filter;
+          card.style.zIndex    = t.zIndex;
+          card.classList.toggle('is-active', centered === 0);
+        });
+
+        if (instant) {
+          cards[0].offsetHeight; /* force reflow before re-enabling transitions */
+          requestAnimationFrame(() => requestAnimationFrame(() => track.classList.remove('no-anim')));
+        }
+      }
+
+      /*
+        setPositions(hideIdx)
+        hideIdx = index of the card that wraps across the carousel.
+        That card is snapped invisibly; all others animate normally.
+      */
+      function setPositions(hideIdx) {
+        cards.forEach((card, i) => {
+          const raw      = (i - offset + N) % N;
+          const centered = raw <= Math.floor(N / 2) ? raw : raw - N;
+          const t        = getCardTransform(centered);
+
           if (i === hideIdx) {
-            /* snap wrap-around card to new position without animating across screen */
-            card.classList.add('no-transition');
-            for (let s = 0; s < 7; s++) card.classList.remove('slot-' + s);
-            card.classList.add('slot-' + newSlot);
-            card.offsetHeight; /* force reflow */
-            requestAnimationFrame(() => requestAnimationFrame(() => card.classList.remove('no-transition')));
+            /* snap: position instantly at opacity 0, then fade in */
+            card.style.transition = 'none';
+            card.style.opacity    = '0';
+            card.style.transform  = t.transform;
+            card.style.zIndex     = t.zIndex;
+            card.style.filter     = t.filter;
+            card.offsetHeight;
+            requestAnimationFrame(() => requestAnimationFrame(() => {
+              card.style.transition = '';
+              card.style.opacity    = String(t.opacity);
+            }));
           } else {
-            for (let s = 0; s < 7; s++) card.classList.remove('slot-' + s);
-            card.classList.add('slot-' + newSlot);
+            card.style.transition = '';
+            card.style.transform  = t.transform;
+            card.style.opacity    = String(t.opacity);
+            card.style.filter     = t.filter;
+            card.style.zIndex     = t.zIndex;
           }
+
+          card.classList.toggle('is-active', centered === 0);
         });
       }
 
+      /* next: card at centered -3 jumps to centered +3 */
       function next() {
-        const hideIdx = offset;          /* card at slot-0 wraps to slot-6 */
-        offset = (offset + 1) % 7;
-        setSlots(hideIdx);
+        const hideIdx = (offset + 4) % N;
+        offset = (offset + 1) % N;
+        setPositions(hideIdx);
       }
 
+      /* prev: card at centered +3 jumps to centered -3 */
       function prev() {
-        offset = (offset - 1 + 7) % 7;
-        const hideIdx = offset;          /* card at slot-6 wraps to slot-0 */
-        setSlots(hideIdx);
+        const hideIdx = (offset + 3) % N;
+        offset = (offset - 1 + N) % N;
+        setPositions(hideIdx);
       }
 
-      function startTimer() {
-        timer = setInterval(next, 3000);
-      }
+      function startTimer() { timer = setInterval(next, 3000); }
 
       document.getElementById('fanNext').addEventListener('click', () => { clearInterval(timer); next(); startTimer(); });
       document.getElementById('fanPrev').addEventListener('click', () => { clearInterval(timer); prev(); startTimer(); });
-
-      const track = document.getElementById('fanTrack');
       track.addEventListener('mouseenter', () => clearInterval(timer));
       track.addEventListener('mouseleave', startTimer);
 
-      setSlots(-1);
+      window.addEventListener('resize', () => {
+        clearTimeout(resizeTimer);
+        resizeTimer = setTimeout(() => applyAll(true), 120);
+      });
+
+      applyAll(true);
       startTimer();
     })();
   </script>
