@@ -1,0 +1,336 @@
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --black: #09090b;
+  --blue-glow: #335cff;
+  --dim: rgba(251, 251, 251, 0.68);
+  --bright: rgba(251, 251, 251, 1);
+  --frame-line: rgba(255, 255, 255, 0.13);
+  --frame-dot: rgba(255, 255, 255, 0.55);
+}
+
+body {
+  background: var(--black);
+  font-family: 'Inter Tight', sans-serif;
+  overflow-x: hidden;
+}
+
+/* ── HERO ── */
+.hero {
+  position: relative;
+  width: 100%;
+  min-height: 100vh;
+  background: #09090b;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* ── TEXTURE ── */
+.texture {
+  position: absolute;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.06'/%3E%3C/svg%3E");
+  background-size: 256px 256px;
+  opacity: 0.4;
+  mix-blend-mode: soft-light;
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* ── ATMOSPHERIC GLOW ── */
+.glow-bg {
+  position: absolute;
+  left: 50%;
+  top: 30%;
+  transform: translate(-50%, 0);
+  width: 1100px;
+  height: 600px;
+  background: radial-gradient(ellipse 65% 60% at 50% 35%, rgba(20, 60, 200, 0.35) 0%, rgba(50, 20, 160, 0.14) 50%, transparent 72%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* ── DECORATIVE FRAME ── */
+.frame { position: absolute; inset: 0; pointer-events: none; z-index: 2; }
+
+.corner {
+  position: absolute;
+  width: 12px; height: 12px;
+  border-radius: 50%;
+  background: var(--frame-dot);
+}
+.corner-tl { top: 51px;    left: 52px; }
+.corner-tr { top: 51px;    right: 52px; }
+.corner-bl { bottom: 57px; left: 52px; }
+.corner-br { bottom: 57px; right: 52px; }
+
+.line { position: absolute; background: var(--frame-line); }
+.line-left   { top: 57px; bottom: 63px; left: 58px;   width: 1px; }
+.line-right  { top: 57px; bottom: 63px; right: 58px;  width: 1px; }
+.line-top    { top: 57px;    left: 64px; right: 64px; height: 1px; }
+.line-bottom { bottom: 57px; left: 64px; right: 64px; height: 1px; }
+
+/* ── LIGHTNING BOLT ── */
+.bolt-wrap {
+  position: relative;
+  z-index: 10;
+  margin-top: 72px;
+  width: 22px; height: 36px;
+  flex-shrink: 0;
+}
+.bolt-icon { width: 100%; height: 100%; display: block; }
+
+/* ── HERO CONTENT ── */
+.hero-content {
+  position: relative;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 22px;
+  margin-top: 20px;
+  max-width: 1100px;
+  width: 100%;
+  padding: 0 80px;
+  text-align: center;
+  flex-shrink: 0;
+}
+
+.heading-wrap { display: flex; flex-direction: column; align-items: flex-start; width: 100%; }
+
+.heading-row {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 800;
+  font-size: clamp(32px, 5vw, 72px);
+  line-height: 1;
+  letter-spacing: 0.025em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: var(--dim);
+  display: flex;
+  align-items: center;
+}
+.row-2 { padding-left: clamp(40px, 12.5vw, 180px); margin-top: 10px; }
+.dim { color: var(--dim); }
+
+.boxed {
+  color: var(--bright);
+  border: 2.5px solid rgba(255, 255, 255, 0.85);
+  padding: 2px 14px 4px;
+  border-radius: 6px;
+  margin: 0 10px;
+  display: inline-flex;
+  align-items: center;
+  line-height: 1;
+}
+
+.subtitle {
+  font-weight: 300;
+  font-size: 16px;
+  line-height: 1.75;
+  letter-spacing: 0.035em;
+  color: #bbb;
+  max-width: 600px;
+}
+
+/* ── CTA BUTTON ── */
+.cta-btn {
+  font-family: 'Inter Tight', sans-serif;
+  font-weight: 400;
+  font-size: 20px;
+  color: #fff;
+  background: #1e1e1e;
+  border: 1px solid #3e3b3b;
+  border-radius: 1000px;
+  padding: 16px 36px;
+  cursor: pointer;
+  box-shadow:
+    0px -1px 3px 0px var(--blue-glow),
+    0px -5px 14px 0px var(--blue-glow),
+    0px 1px 0px 0px #4e98ff,
+    0px 6px 5px 0px rgba(0,0,0,0.85),
+    inset 0px 1px 4px 0px #272727;
+  transition: box-shadow 0.2s, background 0.2s;
+}
+.cta-btn:hover {
+  background: #252525;
+  box-shadow:
+    0px -2px 6px 0px var(--blue-glow),
+    0px -8px 22px 0px var(--blue-glow),
+    0px 1px 0px 0px #4e98ff,
+    0px 6px 5px 0px rgba(0,0,0,0.85),
+    inset 0px 1px 4px 0px #272727;
+}
+
+/* ── FAN CAROUSEL ── */
+/*
+  7 portrait cards on a CSS perspective plane.
+  All cards share the same left:50% anchor; translateX positions them
+  horizontally and rotateY tilts them into the cylinder. The tight
+  perspective (700px) on the track creates the curved-edge warping look
+  seen on the side cards. Wrap-around card hidden via .no-transition.
+*/
+.fan-wrap {
+  width: 100%;
+  height: max(52vw, 420px);
+  flex-shrink: 0;
+  position: relative;
+  margin-top: 28px;
+  z-index: 5;
+}
+
+.fan-track {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 68px;
+  overflow: visible;
+  perspective: 700px;
+  perspective-origin: 50% 50%;
+}
+
+.fan-card {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 26vw;
+  min-width: 220px;
+  height: 80%;
+  margin-left: -13vw;
+  overflow: hidden;
+  border-radius: 14px;
+  cursor: pointer;
+  transition:
+    transform 0.52s cubic-bezier(0.4, 0, 0.2, 1),
+    opacity   0.4s ease,
+    box-shadow 0.4s ease;
+}
+
+.fan-card.no-transition {
+  transition: none !important;
+  opacity: 0 !important;
+}
+
+.fan-card:hover {
+  filter: brightness(1.08);
+}
+
+.fan-card picture,
+.fan-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* ── SLOT DEFINITIONS ── */
+/*
+  All transforms: translateX(position) translateY(-50%) rotateY(angle)
+  rotateY is applied first (in local space), then translateX moves the
+  rotated card to its position in parent (perspective) space.
+*/
+
+.slot-0 {
+  transform: translateX(-72vw) translateY(-50%) rotateY(76deg);
+  z-index: 1;
+  opacity: 0;
+}
+.slot-1 {
+  transform: translateX(-49vw) translateY(-50%) rotateY(60deg);
+  z-index: 2;
+  opacity: 0.55;
+  box-shadow: 0 8px 40px rgba(0,0,0,0.5);
+}
+.slot-2 {
+  transform: translateX(-26vw) translateY(-50%) rotateY(40deg);
+  z-index: 3;
+  opacity: 0.85;
+  box-shadow: 0 12px 50px rgba(0,0,0,0.55);
+}
+.slot-3 {
+  transform: translateX(0) translateY(-50%) rotateY(0deg);
+  z-index: 10;
+  opacity: 1;
+  box-shadow: 0 24px 70px rgba(0,0,0,0.65);
+}
+.slot-4 {
+  transform: translateX(26vw) translateY(-50%) rotateY(-40deg);
+  z-index: 3;
+  opacity: 0.85;
+  box-shadow: 0 12px 50px rgba(0,0,0,0.55);
+}
+.slot-5 {
+  transform: translateX(49vw) translateY(-50%) rotateY(-60deg);
+  z-index: 2;
+  opacity: 0.55;
+  box-shadow: 0 8px 40px rgba(0,0,0,0.5);
+}
+.slot-6 {
+  transform: translateX(72vw) translateY(-50%) rotateY(-76deg);
+  z-index: 1;
+  opacity: 0;
+}
+
+/* ── NAV ARROWS ── */
+.fan-nav {
+  position: absolute;
+  bottom: 8px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 12px;
+  z-index: 20;
+}
+
+.nav-btn {
+  width: 52px; height: 52px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(255, 255, 255, 0.28);
+  background: rgba(255, 255, 255, 0.05);
+  color: rgba(255, 255, 255, 0.85);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  transition: background 0.2s, border-color 0.2s;
+}
+.nav-btn:hover {
+  background: rgba(255, 255, 255, 0.12);
+  border-color: rgba(255, 255, 255, 0.5);
+}
+
+/* ── TABLET (≤ 1023px) ── */
+@media (max-width: 1023px) {
+  .hero-content { padding: 0 52px; }
+}
+
+/* ── MOBILE (≤ 639px) ── */
+@media (max-width: 639px) {
+  .bolt-wrap    { margin-top: 48px; width: 18px; height: 28px; }
+  .hero-content { padding: 0 24px; gap: 16px; margin-top: 14px; }
+
+  .heading-row  { font-size: clamp(22px, 7.2vw, 36px); white-space: normal; flex-wrap: wrap; line-height: 1.08; }
+  .row-2        { padding-left: clamp(12px, 5vw, 36px); margin-top: 6px; }
+  .boxed        { margin: 0 5px; padding: 1px 8px 2px; border-width: 2px; border-radius: 4px; }
+  .subtitle     { font-size: 13px; line-height: 1.7; max-width: 100%; }
+  .cta-btn      { font-size: 15px; padding: 13px 26px; }
+
+  .corner       { width: 9px; height: 9px; }
+  .corner-tl    { top: 32px;    left: 32px; }
+  .corner-tr    { top: 32px;    right: 32px; }
+  .corner-bl    { bottom: 38px; left: 32px; }
+  .corner-br    { bottom: 38px; right: 32px; }
+  .line-left    { top: 37px; bottom: 43px; left: 37px; }
+  .line-right   { top: 37px; bottom: 43px; right: 37px; }
+  .line-top     { top: 37px;    left: 41px; right: 41px; }
+  .line-bottom  { bottom: 37px; left: 41px; right: 41px; }
+
+  .fan-wrap     { height: max(62vw, 240px); margin-top: 20px; }
+  .nav-btn      { width: 42px; height: 42px; }
+  .nav-btn svg  { width: 14px; height: 14px; }
+}
