@@ -131,18 +131,24 @@
         const sign = o > 0 ? 1 : o < 0 ? -1 : 0;
         const s    = vpScale();
 
+        /*
+          Cylinder geometry: R = 700px, step = 22° per position.
+          Deeper Z recession + tight perspective (750px) creates strong
+          size falloff: outer cards shrink to ~24% of center card width
+          (perspective factor × cos(66°)) — visible as near-slivers.
+        */
         const tiers = [
           /* tx      tz      ry   scale  opacity  blur */
-          {  tx:   0, tz:    0, ry:  0, sc: 1.00, op: 1.00, bl: 0 },
-          {  tx: 320, tz: -150, ry: 15, sc: 0.92, op: 0.85, bl: 0 },
-          {  tx: 620, tz: -350, ry: 25, sc: 0.82, op: 0.65, bl: 1 },
-          {  tx: 900, tz: -650, ry: 35, sc: 0.70, op: 0.40, bl: 2 },
+          {  tx:   0, tz:    0, ry:  0, sc: 1.00, op: 1.00, bl: 0   },
+          {  tx: 220, tz:  -60, ry: 18, sc: 1.00, op: 0.95, bl: 0   },
+          {  tx: 420, tz: -200, ry: 35, sc: 1.00, op: 0.82, bl: 0.5 },
+          {  tx: 580, tz: -400, ry: 55, sc: 1.00, op: 0.62, bl: 1.0 },
         ];
 
         const t = tiers[Math.min(abs, tiers.length - 1)];
 
         return {
-          transform: `translateX(calc(-50% + ${sign * t.tx * s}px)) translateY(-50%) translateZ(${t.tz * s}px) rotateY(${sign * t.ry}deg) scale(${t.sc})`,
+          transform: `translateX(calc(-50% + ${sign * t.tx * s}px)) translateY(-50%) translateZ(${t.tz * s}px) rotateY(${-sign * t.ry}deg) scale(${t.sc})`,
           opacity:   t.op,
           filter:    t.bl > 0 ? `blur(${t.bl}px)` : 'none',
           zIndex:    10 - abs,
