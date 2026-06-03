@@ -322,6 +322,9 @@ body {
 /* ── TABLET (≤ 1023px) ── */
 @media (max-width: 1023px) {
   .hero-content { padding: 0 52px; }
+  .fan-track    { perspective: 720px; }
+  .fan-wrap     { height: max(38vw, 420px); }
+  .fan-card     { width: 22vw; min-width: 150px; }
 }
 
 /* ── SMALL TABLET / LARGE PHONE LANDSCAPE (≤ 767px) ── */
