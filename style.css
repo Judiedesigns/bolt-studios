@@ -134,35 +134,32 @@ body {
   height: calc(100% + 8px);
   overflow: visible;
   pointer-events: none;
-  filter: url(#sketchy-filter);
 }
 
 /* shared path styles */
 .boxed-path {
   fill: none;
-  stroke-linecap: round;
-  stroke-linejoin: round;
+  stroke-linecap: square;
+  stroke-linejoin: miter;
 }
 
-/* always-visible base line — solid, dim */
+/* always-visible base rectangle — crisp, dim */
 .boxed-path--bg {
-  stroke: rgba(255, 255, 255, 0.28);
-  stroke-width: 4;
-  stroke-dasharray: none;
+  stroke: rgba(255, 255, 255, 0.22);
+  stroke-width: 1.5;
 }
 
-/* traveling bright highlight — short dash loops forever, no gap visible */
+/* traveling bright highlight — 100-unit dash, 284-unit gap = 384-unit perimeter */
 .boxed-path--fg {
-  stroke: rgba(255, 255, 255, 0.92);
-  stroke-width: 3;
-  /* 100-unit bright dash + 308-unit gap = travels around 408-unit perimeter */
-  stroke-dasharray: 100 308;
+  stroke: rgba(255, 255, 255, 0.88);
+  stroke-width: 1.5;
+  stroke-dasharray: 100 284;
   stroke-dashoffset: 0;
   animation: sketch-travel 2.4s linear infinite;
 }
 
 @keyframes sketch-travel {
-  to { stroke-dashoffset: -408; }
+  to { stroke-dashoffset: -384; }
 }
 
 .subtitle {
