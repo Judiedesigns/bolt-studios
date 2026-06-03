@@ -116,7 +116,7 @@ body {
 .dim { color: var(--dim); }
 
 .boxed {
-  color: var(--bright);
+  color: var(--dim);
   border: none;
   padding: 2px 14px 4px;
   border-radius: 6px;
@@ -191,16 +191,20 @@ body {
     0px 1px 0px 0px #4e98ff,
     0px 6px 5px 0px rgba(0,0,0,0.85),
     inset 0px 1px 4px 0px #272727;
-  transition: box-shadow 0.2s, background 0.2s;
+  transition: box-shadow 0.25s, background 0.25s, transform 0.25s;
 }
 .cta-btn:hover {
-  background: #252525;
+  background: #222232;
+  transform: translateY(-2px);
   box-shadow:
-    0px -2px 6px 0px var(--blue-glow),
-    0px -8px 22px 0px var(--blue-glow),
-    0px 1px 0px 0px #4e98ff,
-    0px 6px 5px 0px rgba(0,0,0,0.85),
+    0 0 0 1.5px rgba(51, 92, 255, 0.85),
+    0 0 18px 5px rgba(51, 92, 255, 0.55),
+    0 0 55px 14px rgba(51, 92, 255, 0.25),
+    0 10px 18px rgba(0, 0, 0, 0.7),
     inset 0px 1px 4px 0px #272727;
+}
+.cta-btn:active {
+  transform: translateY(0px);
 }
 
 /* ── CYLINDER CAROUSEL ── */
