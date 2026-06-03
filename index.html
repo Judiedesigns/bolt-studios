@@ -120,24 +120,27 @@
         const cardW = cards[0].offsetWidth;
         const half  = cardW / 2;
 
-        const RY1  = 38;                                    /* ±1 rotation  */
-        const RY2  = 72;                                    /* ±2 rotation  */
-        const cos1 = Math.cos(RY1 * Math.PI / 180);        /* ≈ 0.788 */
-        const cos2 = Math.cos(RY2 * Math.PI / 180);        /* ≈ 0.309 */
+        const RY1 = 22;
+        const RY2 = 44;
+        const RY3 = 66;
+        const cos1 = Math.cos(RY1 * Math.PI / 180); /* ≈ 0.927 */
+        const cos2 = Math.cos(RY2 * Math.PI / 180); /* ≈ 0.719 */
+        const cos3 = Math.cos(RY3 * Math.PI / 180); /* ≈ 0.407 */
 
-        /* ±1: slightly overlaps center card (2% inset) for tight packing    */
-        const tx1 = half * (1 + cos1) * 0.98;
+        /* ±1 sits just past center card's apparent edge with slight overlap  */
+        const tx1 = half * (1 + cos1) * 0.88;
+        /* ±2 sits just past ±1 card's apparent far edge                      */
+        const tx2 = tx1 + half * (cos1 + cos2) * 0.82;
+        /* ±3 peeks as an edge sliver — center ~10px beyond viewport edge     */
+        const tx3 = vw * 0.5 + 10 - half * cos3 * 0.8;
 
-        /* ±2: peek at viewport edge — right edge sits ~30px beyond screen   */
-        const tx2 = vw * 0.5 + 30 - half * cos2;
-
-        const showSliver = vw >= 1024;
+        const showOuter = vw >= 1024;
 
         const tiers = [
-          { tx: 0,            ry:  0,   sc: 1.00, op: 1.00 },
-          { tx: tx1,          ry: RY1,  sc: 1.00, op: 1.00 },
-          { tx: tx2,          ry: RY2,  sc: 0.96, op: showSliver ? 0.95 : 0 },
-          { tx: vw * 0.7,     ry: 80,   sc: 0.90, op: 0    },
+          { tx: 0,   ry:  0,  sc: 1.00, op: 1.00 },
+          { tx: tx1, ry: RY1, sc: 0.88, op: 1.00 },
+          { tx: tx2, ry: RY2, sc: 0.74, op: showOuter ? 1.00 : 0 },
+          { tx: tx3, ry: RY3, sc: 0.58, op: showOuter ? 0.60 : 0 },
         ];
 
         const t = tiers[Math.min(abs, tiers.length - 1)];

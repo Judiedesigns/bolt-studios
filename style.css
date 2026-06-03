@@ -208,7 +208,7 @@ body {
 */
 .fan-wrap {
   width: 100%;
-  height: max(38vw, 480px);
+  height: max(32vw, 420px);
   flex-shrink: 0;
   position: relative;
   margin-top: 28px;
@@ -236,7 +236,7 @@ body {
   position: absolute;
   top: 50%;
   left: 50%;
-  width: clamp(200px, 26vw, 420px);
+  width: clamp(160px, 20vw, 320px);
   aspect-ratio: 867 / 942;
   overflow: hidden;
   border-radius: 14px;
@@ -321,8 +321,8 @@ body {
 /* ── TABLET (≤ 1023px) — 3-card layout ── */
 @media (max-width: 1023px) {
   .hero-content { padding: 0 52px; }
-  .fan-wrap     { height: max(42vw, 420px); }
-  .fan-card     { width: clamp(130px, 22vw, 280px); }
+  .fan-wrap     { height: max(38vw, 380px); }
+  .fan-card     { width: clamp(120px, 20vw, 240px); }
 }
 
 /* ── SMALL TABLET / LARGE PHONE LANDSCAPE (≤ 767px) ── */
