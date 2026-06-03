@@ -117,13 +117,52 @@ body {
 
 .boxed {
   color: var(--bright);
-  border: 2.5px solid rgba(255, 255, 255, 0.85);
+  border: none;
   padding: 2px 14px 4px;
   border-radius: 6px;
   margin: 0 10px;
   display: inline-flex;
   align-items: center;
   line-height: 1;
+  position: relative;
+}
+
+.boxed-svg {
+  position: absolute;
+  inset: -4px -2px;
+  width: calc(100% + 4px);
+  height: calc(100% + 8px);
+  overflow: visible;
+  pointer-events: none;
+  filter: url(#sketchy-filter);
+}
+
+/* shared path styles */
+.boxed-path {
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* always-visible base line — solid, dim */
+.boxed-path--bg {
+  stroke: rgba(255, 255, 255, 0.28);
+  stroke-width: 4;
+  stroke-dasharray: none;
+}
+
+/* traveling bright highlight — short dash loops forever, no gap visible */
+.boxed-path--fg {
+  stroke: rgba(255, 255, 255, 0.92);
+  stroke-width: 3;
+  /* 100-unit bright dash + 308-unit gap = travels around 408-unit perimeter */
+  stroke-dasharray: 100 308;
+  stroke-dashoffset: 0;
+  animation: sketch-travel 2.4s linear infinite;
+}
+
+@keyframes sketch-travel {
+  to { stroke-dashoffset: -408; }
 }
 
 .subtitle {
