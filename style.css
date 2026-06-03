@@ -208,7 +208,7 @@ body {
 */
 .fan-wrap {
   width: 100%;
-  height: max(32vw, 400px);
+  height: max(38vw, 480px);
   flex-shrink: 0;
   position: relative;
   margin-top: 28px;
@@ -222,7 +222,7 @@ body {
   right: 0;
   bottom: 82px;
   overflow: visible;
-  perspective: 1000px;
+  perspective: 580px;
   perspective-origin: 50% 50%;
   transform-style: preserve-3d;
 }
@@ -236,8 +236,7 @@ body {
   position: absolute;
   top: 50%;
   left: 50%;
-  width: 15vw;
-  min-width: 130px;
+  width: clamp(200px, 26vw, 420px);
   aspect-ratio: 867 / 942;
   overflow: hidden;
   border-radius: 14px;
@@ -319,12 +318,11 @@ body {
   background: rgba(255, 255, 255, 0.18);
 }
 
-/* ── TABLET (≤ 1023px) ── */
+/* ── TABLET (≤ 1023px) — 3-card layout ── */
 @media (max-width: 1023px) {
   .hero-content { padding: 0 52px; }
-  .fan-track    { perspective: 720px; }
-  .fan-wrap     { height: max(38vw, 420px); }
-  .fan-card     { width: 22vw; min-width: 150px; }
+  .fan-wrap     { height: max(42vw, 420px); }
+  .fan-card     { width: clamp(130px, 22vw, 280px); }
 }
 
 /* ── SMALL TABLET / LARGE PHONE LANDSCAPE (≤ 767px) ── */
@@ -361,8 +359,8 @@ body {
   .line-top     { top: 37px;    left: 41px; right: 41px; }
   .line-bottom  { bottom: 37px; left: 41px; right: 41px; }
 
-  .fan-wrap     { height: max(60vw, 240px); margin-top: 16px; }
-  .fan-card     { width: 36vw; min-width: 0; }
+  .fan-wrap     { height: max(68vw, 300px); margin-top: 16px; }
+  .fan-card     { width: 46vw; min-width: 0; }
   .nav-btn      { width: 42px; height: 42px; }
   .nav-btn svg  { width: 14px; height: 14px; }
   .fan-progress { left: 32px; right: 32px; }
@@ -372,6 +370,6 @@ body {
 @media (max-width: 479px) {
   .hero-content { padding: 0 16px; }
   .heading-row  { font-size: clamp(17px, 5.5vw, 22px); }
-  .fan-card     { width: 42vw; }
-  .fan-wrap     { height: max(65vw, 220px); }
+  .fan-card     { width: 54vw; }
+  .fan-wrap     { height: max(76vw, 260px); }
 }

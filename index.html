@@ -105,45 +105,47 @@
       let timer;
       let resizeTimer;
 
-      /* Scale pixel offsets down for tablet / mobile viewports */
-      function vpScale() {
-        const w = window.innerWidth;
-        if (w < 480)  return 0.40;
-        if (w < 640)  return 0.47;
-        if (w < 1024) return 0.62;
-        return 1;
-      }
-
       /*
         getCardTransform(offset)
-        offset: 0 = active center, ±1 = first neighbors, ±2 = second, ±3 = third
-        Returns { transform, opacity, filter, zIndex }
+        tx values are derived from the actual rendered card width so cards
+        fill the viewport correctly at every breakpoint without manual scaling.
+
+        Desktop (≥1024px): center + ±1 (angled) + ±2 (edge slivers)
+        Tablet  (<1024px): center + ±1 (angled)  — ±2/±3 hidden off-screen
       */
       function getCardTransform(o) {
-        const abs  = Math.abs(o);
-        const sign = o > 0 ? 1 : o < 0 ? -1 : 0;
-        const s    = vpScale();
+        const abs   = Math.abs(o);
+        const sign  = o > 0 ? 1 : o < 0 ? -1 : 0;
+        const vw    = window.innerWidth;
+        const cardW = cards[0].offsetWidth;
+        const half  = cardW / 2;
 
-        /*
-          Cylinder geometry: R = 700px, step = 22° per position.
-          Deeper Z recession + tight perspective (750px) creates strong
-          size falloff: outer cards shrink to ~24% of center card width
-          (perspective factor × cos(66°)) — visible as near-slivers.
-        */
+        const RY1  = 38;                                    /* ±1 rotation  */
+        const RY2  = 72;                                    /* ±2 rotation  */
+        const cos1 = Math.cos(RY1 * Math.PI / 180);        /* ≈ 0.788 */
+        const cos2 = Math.cos(RY2 * Math.PI / 180);        /* ≈ 0.309 */
+
+        /* ±1: slightly overlaps center card (2% inset) for tight packing    */
+        const tx1 = half * (1 + cos1) * 0.98;
+
+        /* ±2: peek at viewport edge — right edge sits ~30px beyond screen   */
+        const tx2 = vw * 0.5 + 30 - half * cos2;
+
+        const showSliver = vw >= 1024;
+
         const tiers = [
-          /* tx      tz      ry   scale  opacity  blur */
-          {  tx:   0, tz:    0, ry:  0, sc: 1.00, op: 1.00, bl: 0 },
-          {  tx: 270, tz:  -15, ry: 32, sc: 0.98, op: 1.00, bl: 0 },
-          {  tx: 500, tz:  -50, ry: 55, sc: 0.95, op: 0.92, bl: 0 },
-          {  tx: 680, tz: -100, ry: 76, sc: 0.90, op: 0.82, bl: 0 },
+          { tx: 0,            ry:  0,   sc: 1.00, op: 1.00 },
+          { tx: tx1,          ry: RY1,  sc: 1.00, op: 1.00 },
+          { tx: tx2,          ry: RY2,  sc: 0.96, op: showSliver ? 0.95 : 0 },
+          { tx: vw * 0.7,     ry: 80,   sc: 0.90, op: 0    },
         ];
 
         const t = tiers[Math.min(abs, tiers.length - 1)];
 
         return {
-          transform: `translateX(calc(-50% + ${sign * t.tx * s}px)) translateY(-50%) translateZ(${t.tz * s}px) rotateY(${-sign * t.ry}deg) scale(${t.sc})`,
+          transform: `translateX(calc(-50% + ${sign * t.tx}px)) translateY(-50%) rotateY(${-sign * t.ry}deg) scale(${t.sc})`,
           opacity:   t.op,
-          filter:    t.bl > 0 ? `blur(${t.bl}px)` : 'none',
+          filter:    'none',
           zIndex:    10 - abs,
         };
       }
