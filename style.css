@@ -212,7 +212,7 @@ body {
 */
 .fan-wrap {
   width: 100%;
-  height: max(26vw, 340px);
+  height: max(32vw, 400px);
   flex-shrink: 0;
   position: relative;
   margin-top: 28px;
@@ -240,8 +240,8 @@ body {
   position: absolute;
   top: 50%;
   left: 50%;
-  width: 13vw;
-  min-width: 120px;
+  width: 15vw;
+  min-width: 130px;
   aspect-ratio: 867 / 942;
   overflow: hidden;
   border-radius: 14px;
@@ -349,8 +349,8 @@ body {
   .line-top     { top: 37px;    left: 41px; right: 41px; }
   .line-bottom  { bottom: 37px; left: 41px; right: 41px; }
 
-  .fan-wrap     { height: max(48vw, 260px); margin-top: 20px; }
-  .fan-card     { width: 36vw; min-width: 0; }
+  .fan-wrap     { height: max(54vw, 280px); margin-top: 20px; }
+  .fan-card     { width: 40vw; min-width: 0; }
   .nav-btn      { width: 42px; height: 42px; }
   .nav-btn svg  { width: 14px; height: 14px; }
   .fan-progress { left: 32px; right: 32px; }
